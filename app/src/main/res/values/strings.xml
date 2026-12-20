@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">WidgetCraft</string>
+    <string name="widget_desc_small">Custom 2x2 WidgetCraft home screen widget</string>
+    <string name="widget_desc_wide">Custom 4x2 WidgetCraft wide home screen widget</string>
+    <string name="widget_desc_tall">Custom 2x4 WidgetCraft tall home screen widget</string>
+    <string name="widget_desc_large">Custom 4x4 WidgetCraft large home screen widget</string>
+    <string name="widget_label_small">WidgetCraft Small (2x2)</string>
+    <string name="widget_label_wide">WidgetCraft Wide (4x2)</string>
+    <string name="widget_label_tall">WidgetCraft Tall (2x4)</string>
+    <string name="widget_label_large">WidgetCraft Large (4x4)</string>
+    <string name="widget_configure_title">Choose a Widget</string>
+</resources>
