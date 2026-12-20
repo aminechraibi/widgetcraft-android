@@ -104,7 +104,7 @@ sha256sum -c widgetcraft-v1.0-release.apk.sha256
    ./gradlew :app:assembleRelease
    ```
 
-> **CI/CD GitHub Secrets:** The release workflow (`.github/workflows/release.yml`) requires these exact 4 repository secrets: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEYSTORE_ALIAS`, and `ANDROID_KEY_PASSWORD`.
+> **CI/CD GitHub Secrets:** The release workflow (`.github/workflows/release.yml`) requires these exact 4 repository secrets: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, and `ANDROID_KEY_PASSWORD`.
 
 ---
 

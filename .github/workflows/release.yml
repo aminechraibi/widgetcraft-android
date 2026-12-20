@@ -135,11 +135,11 @@ jobs:
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          ANDROID_KEYSTORE_ALIAS: ${{ secrets.ANDROID_KEYSTORE_ALIAS }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           missing=0
-          for name in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEYSTORE_ALIAS ANDROID_KEY_PASSWORD; do
+          for name in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD; do
             if [ -z "${!name}" ]; then
               echo "::error::Missing required GitHub Secret: $name"
               missing=1
@@ -177,7 +177,7 @@ jobs:
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          ANDROID_KEYSTORE_ALIAS: ${{ secrets.ANDROID_KEYSTORE_ALIAS }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           KS_PATH="${{ runner.temp }}/release-keystore.jks"
@@ -187,17 +187,17 @@ jobs:
             exit 1
           fi
 
-          echo "Verifying keystore alias '$ANDROID_KEYSTORE_ALIAS'..."
+          echo "Verifying keystore alias '$ANDROID_KEY_ALIAS'..."
           keytool -list -keystore "$KS_PATH" \
             -storepass "$ANDROID_KEYSTORE_PASSWORD" \
-            -alias "$ANDROID_KEYSTORE_ALIAS" > /dev/null
+            -alias "$ANDROID_KEY_ALIAS" > /dev/null
 
-          if [ "$ANDROID_KEYSTORE_ALIAS" != "upload" ]; then
-            echo "Normalizing temporary keystore alias '$ANDROID_KEYSTORE_ALIAS' -> 'upload'..."
+          if [ "$ANDROID_KEY_ALIAS" != "upload" ]; then
+            echo "Normalizing temporary keystore alias '$ANDROID_KEY_ALIAS' -> 'upload'..."
             keytool -changealias \
               -keystore "$KS_PATH" \
               -storepass "$ANDROID_KEYSTORE_PASSWORD" \
-              -alias "$ANDROID_KEYSTORE_ALIAS" \
+              -alias "$ANDROID_KEY_ALIAS" \
               -keypass "$ANDROID_KEY_PASSWORD" \
               -destalias "upload"
             keytool -list -keystore "$KS_PATH" \
